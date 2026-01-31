@@ -6,14 +6,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 class SplashActivity : ComponentActivity() {
@@ -35,21 +41,32 @@ class SplashActivity : ComponentActivity() {
 
 @Composable
 fun SplashScreenContent(onTimeout: () -> Unit) {
-    // This effect runs once when the screen is first displayed
+
     LaunchedEffect(Unit) {
-        delay(2000) // Wait for 2 seconds
+        delay(2000)
         onTimeout()
     }
 
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
+
         Image(
-            painter = painterResource(id = R.drawable.ic_splash),
+            painter = painterResource(id = R.drawable.img_splashbg), // your bg image
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop // This makes it full screen
+            contentScale = ContentScale.Crop
+        )
+
+        Image(
+            painter = painterResource(id = R.drawable.app_logo_trans),
+            contentDescription = "App Logo",
+            modifier = Modifier
+                .size(250.dp)
+                .padding(bottom = 130.dp), // control logo size
+            contentScale = ContentScale.Fit
         )
     }
 }

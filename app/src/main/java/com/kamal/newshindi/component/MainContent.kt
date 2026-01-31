@@ -41,7 +41,7 @@ fun MainContent() {
 
         LiveNewsPlayer(
             streamUrl = newsUrl,
-            modifier = Modifier.fillMaxWidth().height(300.dp)
+            modifier = Modifier.fillMaxWidth().height(300.dp).align(Alignment.Center as Alignment.Horizontal)
         )
 
         Text(
