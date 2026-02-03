@@ -144,10 +144,7 @@ fun AppNavGraph(viewModel: DashboardViewModel, context: Context) {
                 contentAlignment = Alignment.Center
             ) {
                 LiveNewsPlayer(
-                    streamUrl = newsUrl,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(300.dp)
+                    streamUrl = newsUrl
                 )
             }
 

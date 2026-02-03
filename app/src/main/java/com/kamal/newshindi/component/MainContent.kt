@@ -40,8 +40,7 @@ fun MainContent() {
 //        val newsUrl = "https://aajtakhdlive-amd.akamaized.net/hls/live/2014415/aajtakhd/aajtakhdlive/playlist.m3u8"
 
         LiveNewsPlayer(
-            streamUrl = newsUrl,
-            modifier = Modifier.fillMaxWidth().height(300.dp).align(Alignment.Center as Alignment.Horizontal)
+            streamUrl = newsUrl
         )
 
         Text(
