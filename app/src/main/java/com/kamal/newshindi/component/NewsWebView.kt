@@ -21,7 +21,7 @@ fun NewsWebView(
         if (webView?.canGoBack() == true) {
             webView?.goBack()
         } else {
-            onClose() // close webview
+            onClose()
         }
     }
 

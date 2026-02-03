@@ -38,7 +38,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WebViewScreen(
-    url: String, // Ensure this is a valid URL like "https://www.youtube.com/@News7hindi"
+    url: String,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -60,14 +60,14 @@ fun WebViewScreen(
         topBar = {
             if (showAppBar) {
                 Column {
-                    TopAppBar(
-                        title = { Text("News Hindi7", fontWeight = FontWeight.Bold) },
-                        navigationIcon = {
-                            IconButton(onClick = onBack) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
-                            }
-                        }
-                    )
+//                    TopAppBar(
+//                        title = { Text("News Hindi7", fontWeight = FontWeight.Bold) },
+//                        navigationIcon = {
+//                            IconButton(onClick = onBack) {
+//                                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+//                            }
+//                        }
+//                    )
                     if (isLoading) {
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = Color.Red)
                     }
@@ -86,12 +86,27 @@ fun WebViewScreen(
                     WebView(ctx).apply {
                         webViewRef = this
 
+
+                        setOnApplyWindowInsetsListener { v, insets ->
+                            v.setPadding(0, 0, 0, 0)
+                            insets
+                        }
+
                         // Basic setups
+//                        settings.javaScriptEnabled = true
+//                        settings.domStorageEnabled = true
+//                        settings.useWideViewPort = true
+//                        settings.loadWithOverviewMode = true
+//                        settings.mediaPlaybackRequiresUserGesture = false
+
+
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
-                        settings.useWideViewPort = true
-                        settings.loadWithOverviewMode = true
                         settings.mediaPlaybackRequiresUserGesture = false
+
+                        settings.setSupportZoom(false)
+                        settings.builtInZoomControls = false
+                        settings.displayZoomControls = false
 
                         // Handle hardware acceleration (critical for video)
                         setLayerType(View.LAYER_TYPE_HARDWARE, null)
@@ -103,12 +118,28 @@ fun WebViewScreen(
 
                             override fun onPageFinished(view: WebView?, url: String?) {
                                 isLoading = false
-                                // Optional: Small JS to make sure the video fits the screen
+
                                 view?.evaluateJavascript(
-                                    "document.getElementsByTagName('body')[0].style.margin='0'; " +
-                                            "document.getElementsByTagName('body')[0].style.padding='0';", null
+                                    """
+        (function() {
+            var meta = document.querySelector('meta[name=viewport]');
+            if (!meta) {
+                meta = document.createElement('meta');
+                meta.name = 'viewport';
+                document.head.appendChild(meta);
+            }
+            meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+            
+            document.body.style.margin = '0';
+            document.body.style.padding = '0';
+            document.body.style.width = '100%';
+            document.documentElement.style.width = '100%';
+        })();
+        """.trimIndent(),
+                                    null
                                 )
                             }
+
 
                             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                                 val clickedUrl = request?.url.toString()
@@ -134,9 +165,11 @@ fun WebViewScreen(
                                 activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                                 activity.window.insetsController?.show(WindowInsets.Type.systemBars())
                             }
+
                         }
 
                         loadUrl(url)
+//                        loadUrl("https://m.youtube.com/@news07hindi")
                     }
                 }
             )
