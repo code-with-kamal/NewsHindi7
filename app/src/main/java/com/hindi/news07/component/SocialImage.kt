@@ -1,4 +1,4 @@
-package com.kamal.newshindi.component
+package com.hindi.news07.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

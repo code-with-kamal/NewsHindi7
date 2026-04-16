@@ -1,4 +1,4 @@
-package com.kamal.newshindi.ui.theme
+package com.hindi.news07.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

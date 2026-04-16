@@ -5,17 +5,17 @@ plugins {
 }
 
 android {
-    namespace = "com.kamal.newshindi"
+    namespace = "com.hindi.news07"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.kamal.newshindi"
+        applicationId = "com.hindi.news07"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 12
+        versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

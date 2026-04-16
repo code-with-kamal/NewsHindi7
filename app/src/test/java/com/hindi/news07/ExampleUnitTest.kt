@@ -1,4 +1,4 @@
-package com.kamal.newshindi
+package com.hindi.news07
 
 import org.junit.Test
 

@@ -1,7 +1,7 @@
-package com.kamal.newshindi
+package com.hindi.news07
 
 import androidx.lifecycle.ViewModel
-import com.kamal.newshindi.util.DashboardNavEvent
+import com.hindi.news07.util.DashboardNavEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 

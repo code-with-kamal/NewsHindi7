@@ -1,4 +1,4 @@
-package com.kamal.newshindi.util
+package com.hindi.news07.util
 
 import android.net.Uri
 

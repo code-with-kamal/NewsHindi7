@@ -1,4 +1,4 @@
-package com.kamal.newshindi.component
+package com.hindi.news07.component
 
 
 import android.app.Activity

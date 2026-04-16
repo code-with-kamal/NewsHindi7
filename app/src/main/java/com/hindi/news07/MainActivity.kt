@@ -1,4 +1,4 @@
-package com.kamal.newshindi
+package com.hindi.news07
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -11,9 +11,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -23,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
@@ -31,10 +27,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.kamal.newshindi.component.LiveNewsPlayer
-import com.kamal.newshindi.component.WebViewScreen
-import com.kamal.newshindi.util.DashboardNavEvent
-import com.kamal.newshindi.util.Screen
+import com.hindi.news07.component.LiveNewsPlayer
+import com.hindi.news07.component.WebViewScreen
+import com.hindi.news07.util.DashboardNavEvent
+import com.hindi.news07.util.Screen
 
 class MainActivity : ComponentActivity() {
 
